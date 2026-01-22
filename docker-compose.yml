@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: glossary-backend
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: glossary-frontend
+    environment:
+      PORT: '8080'
+      HOST: '0.0.0.0'
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./frontend:/frontend 
+
