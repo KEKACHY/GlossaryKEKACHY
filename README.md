@@ -9,12 +9,13 @@ cd GLOSSARYKEKACHY
 ```
 2. Сборка и запуск через Docker
 ```bash
-docker build -t glossary .
-docker run -p 8000:8000 glossary
+docker compose build
+docker compose up
 ```
+При ошибках в папке frontend запустить npm ci
 3. Перейти в браузер:
 ```bash
-http://127.0.0.1:8000/docs
+http://localhost:8080/
 ```
 ## Операции
 
