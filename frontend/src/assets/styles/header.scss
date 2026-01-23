@@ -21,6 +21,9 @@
   font-family: 'Nunito', 'Roboto', Arial, sans-serif;
   transition: 0.25s ease;
   box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border: none;
+  cursor: pointer;
+  margin-right: 16px;
 }
 
 .home-button:hover {
@@ -38,4 +41,14 @@
 
 .button-text {
   font-size: 20px;
+}
+
+.home-button.active {
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+nav {
+  display: flex;
+  gap: 16px; 
+  align-items: center; 
 }

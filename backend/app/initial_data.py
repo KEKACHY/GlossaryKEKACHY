@@ -1,4 +1,4 @@
-TERMS = [
+GLOSSARIES = [
     {"keyword": "ВКР", "description": "Выпускная квалификационная работа, завершающая образовательную программу высшего образования"},
     {"keyword": "Веб-приложение", "description": "Клиент-серверное приложение, доступное через браузер и работающее по протоколу HTTP"},
     {"keyword": "Производительность веб-приложения", "description": "Совокупность показателей скорости отклика, пропускной способности и стабильности работы системы"},
@@ -32,4 +32,36 @@ TERMS = [
     {"keyword": "SLA", "description": "Формализованные требования к качеству и производительности сервиса"},
     {"keyword": "OPEX", "description": "Эксплуатационные затраты на инфраструктуру веб-приложения"},
     {"keyword": "CI/CD", "description": "Практика непрерывной интеграции и доставки программных изменений"}
+]
+
+RELATIONS = [
+    {"source": "ВКР", "target": "Веб-приложение", "type": "related"},
+    {"source": "ВКР", "target": "Облачная инфраструктура", "type": "related"},
+    {"source": "Веб-приложение", "target": "Производительность веб-приложения", "type": "narrower"},
+    {"source": "Веб-приложение", "target": "Оптимизация веб-приложений", "type": "narrower"},
+    {"source": "Производительность веб-приложения", "target": "Core Web Vitals", "type": "related"},
+    {"source": "Core Web Vitals", "target": "LCP", "type": "narrower"},
+    {"source": "Core Web Vitals", "target": "INP", "type": "narrower"},
+    {"source": "Core Web Vitals", "target": "CLS", "type": "narrower"},
+    {"source": "Оптимизация веб-приложений", "target": "Интеллектуальное кэширование", "type": "related"},
+    {"source": "Интеллектуальное кэширование", "target": "Prefetch", "type": "narrower"},
+    {"source": "Производительность веб-приложения", "target": "p95 latency", "type": "narrower"},
+    {"source": "Производительность веб-приложения", "target": "p99 latency", "type": "narrower"},
+    {"source": "Производительность веб-приложения", "target": "Throughput", "type": "narrower"},
+    {"source": "Производительность веб-приложения", "target": "Cache hit ratio", "type": "narrower"},
+    {"source": "Производительность веб-приложения", "target": "Tail latency", "type": "narrower"},
+    {"source": "Машинное обучение", "target": "Модель машинного обучения", "type": "narrower"},
+    {"source": "Машинное обучение", "target": "Обучение с подкреплением", "type": "narrower"},
+    {"source": "Обучение с подкреплением", "target": "DRL", "type": "narrower"},
+    {"source": "Модель машинного обучения", "target": "Предиктивное автомасштабирование", "type": "related"},
+    {"source": "Модель машинного обучения", "target": "Динамическая балансировка нагрузки", "type": "related"},
+    {"source": "Облачная инфраструктура", "target": "Edge computing", "type": "related"},
+    {"source": "Облачная инфраструктура", "target": "OPEX", "type": "related"},
+    {"source": "Облачная инфраструктура", "target": "SLA", "type": "related"},
+    {"source": "ML-индексадвайзер", "target": "Оптимизация запросов БД", "type": "narrower"},
+    {"source": "Фронтенд-ускорение", "target": "Prefetch", "type": "related"},
+    {"source": "Feature engineering", "target": "Модель машинного обучения", "type": "related"},
+    {"source": "Онлайн-обучение", "target": "Модель машинного обучения", "type": "related"},
+    {"source": "CI/CD", "target": "Фронтенд-ускорение", "type": "related"},
+    {"source": "Телеметрия", "target": "Core Web Vitals", "type": "related"}
 ]

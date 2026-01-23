@@ -3,7 +3,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from app import models, schemas, crud
 from app.database import SessionLocal, engine
-from app.initial_data import TERMS
+from app.initial_data import GLOSSARIES, RELATIONS
+from fastapi.responses import JSONResponse
+from fastapi.encoders import jsonable_encoder
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -11,7 +13,8 @@ app = FastAPI(title="Глоссарий ВКР")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], 
+    allow_origins=["http://localhost:8080"],  
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -19,11 +22,11 @@ app.add_middleware(
 @app.on_event("startup")
 def load_initial_data():
     db: Session = SessionLocal()
-    db.query(models.Term).delete()
+    db.query(models.Glossary).delete()
     db.commit()
 
-    for term in TERMS:
-        db.add(models.Term(**term))
+    for glossary in GLOSSARIES:
+        db.add(models.Glossary(**glossary))
     db.commit()
     db.close()
 
@@ -32,51 +35,58 @@ def load_initial_data():
 # CRUD endpoints
 # ----------------------
 
-@app.get("/terms/", response_model=list[schemas.Term])
-def get_terms():
+@app.get("/glossaries/", response_model=list[schemas.Glossary])
+def get_glossaries():
     db: Session = SessionLocal()
-    terms = crud.get_terms(db)
+    glossaries = crud.get_glossaries(db)
     db.close()
-    return terms
+    return glossaries
 
 
-@app.get("/terms/{keyword}", response_model=schemas.Term)
-def get_term(keyword: str):
+@app.get("/glossaries/{keyword}", response_model=schemas.Glossary)
+def get_glossary_by_keyword(keyword: str):
     db: Session = SessionLocal()
-    term = crud.get_term(db, keyword)
+    glossary = crud.get_glossary_by_keyword(db, keyword)
     db.close()
-    if not term:
-        raise HTTPException(status_code=404, detail="Term not found")
-    return term
+    if not glossary:
+        raise HTTPException(status_code=404, detail="Glossary not found")
+    return glossary
 
 
-@app.post("/terms/", response_model=schemas.Term)
-def create_term(term: schemas.TermCreate):
+@app.post("/glossaries/", response_model=schemas.Glossary)
+def create_glossary(glossary: schemas.GlossaryCreate):
     db: Session = SessionLocal()
-    db_term = crud.get_term(db, term.keyword)
-    if db_term:
+    db_glossary = crud.get_glossary(db, glossary.keyword)
+    if db_glossary:
         db.close()
-        raise HTTPException(status_code=400, detail="Term already exists")
-    new_term = crud.create_term(db, term)
+        raise HTTPException(status_code=400, detail="Glossary already exists")
+    new_glossary = crud.create_glossary(db, glossary)
     db.close()
-    return new_term
+    return new_glossary
 
 
-@app.put("/terms/{keyword}", response_model=schemas.Term)
-def update_term(keyword: str, term: schemas.TermCreate):
+@app.put("/glossaries/{keyword}", response_model=schemas.Glossary)
+def update_glossary(keyword: str, glossary: schemas.GlossaryCreate):
     db: Session = SessionLocal()
-    updated = crud.update_term(db, keyword, term)
+    updated = crud.update_glossary(db, keyword, glossary)
     db.close()
     if not updated:
-        raise HTTPException(status_code=404, detail="Term not found")
+        raise HTTPException(status_code=404, detail="Glossary not found")
     return updated
 
 
-@app.delete("/terms/{keyword}")
-def delete_term(keyword: str):
+@app.delete("/glossaries/{keyword}")
+def delete_glossary(keyword: str):
     db: Session = SessionLocal()
-    success = crud.delete_term(db, keyword)
+    success = crud.delete_glossary(db, keyword)
     db.close()
     if not success:
-        raise HTTPException(status_code=404, detail="Term not found")
-    return {"detail": "Term deleted"}
+        raise HTTPException(status_code=404, detail="Glossary not found")
+    return {"detail": "Glossary deleted"}
+
+@app.get("/glossaries/relations/")
+def get_relations():
+    try:
+        return JSONResponse(content=jsonable_encoder(RELATIONS))
+    except Exception as e:
+        return JSONResponse(status_code=500, content={"detail": str(e)})

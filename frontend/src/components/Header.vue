@@ -1,22 +1,30 @@
 <template>
   <header class="site-header">
-    <button class="home-button" @click="goHome">
-      <img class="button-icon" src="@/assets/img/book.svg" alt="book icon">
-      <span>Глоссарий</span>
-    </button>
+    <nav>
+      <router-link to="/" custom v-slot="{ navigate, isActive }">
+        <button
+          class="home-button"
+          :class="{ active: isActive }"
+          @click="navigate"
+        >
+          <img class="button-icon" src="@/assets/img/book.svg" alt="icon">
+          <span class="button-text">Глоссарий</span>
+        </button>
+      </router-link>
+
+      <router-link to="/graph" custom v-slot="{ navigate, isActive }">
+        <button
+          class="home-button"
+          :class="{ active: isActive }"
+          @click="navigate"
+        >
+          <img class="button-icon" src="@/assets/img/graph.svg" alt="icon">
+          <span class="button-text">Семантический граф</span>
+        </button>
+      </router-link>
+    </nav>
   </header>
 </template>
-
-<script>
-export default {
-  name: 'Header',
-  methods: {
-    goHome() {
-      window.location.href = '/';
-    }
-  }
-};
-</script>
 
 <style lang="scss" scoped>
 @use '@/assets/styles/header.scss' as *;

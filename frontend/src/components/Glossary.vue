@@ -1,30 +1,28 @@
 <template>
   <DefaultLayout>
-    <div class="cards-container">
-      <Card v-for="t in terms" :key="t.keyword" :term="t" />
-    </div>
+    <section class="glossary">
+      <div class="cards-container">
+        <Card
+          v-for="card in cards"
+          :key="card.keyword"
+          :title="card.keyword"
+          :description="card.description"
+        />
+      </div>
+    </section>
   </DefaultLayout>
 </template>
 
-<script>
-import axios from 'axios';
-import Card from '@/components/Card.vue';
-import DefaultLayout from '@/layouts/DefaultLayout.vue';
+<script setup>
+import { onMounted, ref } from "vue";
+import Card from "./Card.vue";
 
-export default {
-  name: 'Glossary',
-  components: { Card, DefaultLayout },
-  data() {
-    return {
-      terms: []
-    };
-  },
-  mounted() {
-    axios.get('http://localhost:8000/terms/')
-      .then(res => { this.terms = res.data; })
-      .catch(err => console.error(err));
-  }
-};
+const cards = ref([]);
+
+onMounted(async () => {
+  cards.value = await fetch("http://localhost:8000/glossaries/")
+    .then(r => r.json());
+});
 </script>
 
 <style lang="scss" scoped>

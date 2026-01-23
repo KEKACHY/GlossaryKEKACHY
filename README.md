@@ -18,8 +18,8 @@ http://127.0.0.1:8000/docs
 ```
 ## Операции
 
-- GET `/terms/` — получить список всех терминов  
-- GET `/terms/{keyword}` — получить конкретный термин  
-- POST `/terms/` — добавить новый термин  
-- PUT `/terms/{keyword}` — обновить термин  
-- DELETE `/terms/{keyword}` — удалить термин
+- GET `/glossaries/` — получить список всех терминов  
+- GET `/glossaries/{keyword}` — получить конкретный термин  
+- POST `/glossaries/` — добавить новый термин  
+- PUT `/glossaries/{keyword}` — обновить термин  
+- DELETE `/glossaries/{keyword}` — удалить термин

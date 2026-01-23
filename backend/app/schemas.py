@@ -1,16 +1,16 @@
 from pydantic import BaseModel
 
-class TermBase(BaseModel):
+class GlossaryBase(BaseModel):
     keyword: str
     description: str
 
-class TermCreate(TermBase):
+class GlossaryCreate(GlossaryBase):
     pass
 
-class TermUpdate(TermBase):
+class GlossaryUpdate(GlossaryBase):
     pass
 
-class Term(TermBase):
+class Glossary(GlossaryBase):
     id: int
 
     class Config:

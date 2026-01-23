@@ -1,9 +1,9 @@
 <template>
   <div class="card">
     <div class="card-inner">
-      <div class="card-front">{{ term.keyword }}</div>
+      <div class="card-front">{{ title }}</div>
       <div class="card-back" :style="{ fontSize: fontSize + 'px' }" ref="back">
-        {{ term.description }}
+        {{ description }}
       </div>
     </div>
   </div>
@@ -11,7 +11,10 @@
 
 <script>
 export default {
-  props: { term: Object },
+  props: {
+    title: String,
+    description: String
+  },
   data() {
     return {
       fontSize: 16
