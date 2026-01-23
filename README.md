@@ -12,7 +12,8 @@ cd GLOSSARYKEKACHY
 docker compose build
 docker compose up
 ```
-При ошибках в папке frontend запустить npm ci
+При ошибках в папке frontend запустить npm ci.
+
 3. Перейти в браузер:
 ```bash
 http://localhost:8080/
