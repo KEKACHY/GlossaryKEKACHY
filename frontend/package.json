@@ -9,13 +9,19 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@protobuf-ts/grpcweb-transport": "^2.11.1",
+    "@protobuf-ts/runtime": "^2.11.1",
+    "@protobuf-ts/runtime-rpc": "^2.11.1",
     "axios": "^1.13.2",
     "cytoscape": "^3.33.1",
     "cytoscape-fcose": "^2.2.0",
+    "google-protobuf": "^4.0.1",
+    "grpc-web": "^2.0.2",
     "vue": "^3.5.24",
     "vue-router": "^4.6.4"
   },
   "devDependencies": {
+    "@protobuf-ts/plugin": "^2.11.1",
     "@vitejs/plugin-vue": "^6.0.1",
     "sass-embedded": "^1.97.3",
     "vite": "^7.2.4"

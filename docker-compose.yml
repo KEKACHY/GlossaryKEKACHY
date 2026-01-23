@@ -1,10 +1,17 @@
+version: '3.9'
+
 services:
-  backend:
-    build:
-      context: ./backend
-    container_name: glossary-backend
+  grpc-backend:
+    build: ./backend
+    command: python app/server.py
     ports:
-      - "8000:8000"
+      - "50051:50051"
+
+  http-proxy:
+    build: ./backend
+    command: uvicorn app.http_proxy:app --host 0.0.0.0 --port 3000
+    ports:
+      - "3000:3000"
 
   frontend:
     build:
@@ -14,7 +21,6 @@ services:
       PORT: '8080'
       HOST: '0.0.0.0'
     ports:
-      - "8080:8080"
+      - "8081:8080"
     volumes:
       - ./frontend:/frontend
-

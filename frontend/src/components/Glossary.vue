@@ -4,8 +4,8 @@
       <div class="cards-container">
         <Card
           v-for="card in cards"
-          :key="card.keyword"
-          :title="card.keyword"
+          :key="card.id"
+          :title="card.term"
           :description="card.description"
         />
       </div>
@@ -14,14 +14,19 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from "vue";
-import Card from "./Card.vue";
+import { ref, onMounted } from 'vue';
+import Card from './Card.vue';
 
 const cards = ref([]);
 
 onMounted(async () => {
-  cards.value = await fetch("http://localhost:8000/glossaries/")
-    .then(r => r.json());
+  try {
+    const res = await fetch('http://localhost:3000/glossaries');
+    const data = await res.json();
+    cards.value = data;
+  } catch (err) {
+    console.error('Ошибка при загрузке глоссариев:', err);
+  }
 });
 </script>
 

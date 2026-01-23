@@ -1,4 +1,5 @@
+grpcio
+grpcio-tools
+SQLAlchemy
 fastapi
-uvicorn[standard]
-sqlalchemy
-pydantic
+uvicorn
