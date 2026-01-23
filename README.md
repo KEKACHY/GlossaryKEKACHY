@@ -18,6 +18,10 @@ docker compose up
 ```bash
 http://localhost:8080/
 ```
+4. Для просмотра операций перейти на этот сайт
+```bash
+http://localhost:8000/docs
+```
 ## Операции
 
 - GET `/glossaries/` — получить список всех терминов  
