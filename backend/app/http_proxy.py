@@ -1,8 +1,8 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import grpc
-import glossary_pb2
-import glossary_pb2_grpc
+from app import glossary_pb2
+from app import glossary_pb2_grpc
 
 app = FastAPI()
 

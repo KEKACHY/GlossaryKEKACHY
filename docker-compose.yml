@@ -3,7 +3,7 @@ version: '3.9'
 services:
   grpc-backend:
     build: ./backend
-    command: python app/server.py
+    command: python -m app.server
     ports:
       - "50051:50051"
 

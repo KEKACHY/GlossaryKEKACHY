@@ -3,7 +3,7 @@
 import grpc
 import warnings
 
-import glossary_pb2 as glossary__pb2
+from app import glossary_pb2 as app_dot_glossary__pb2
 
 GRPC_GENERATED_VERSION = '1.76.0'
 GRPC_VERSION = grpc.__version__
@@ -18,7 +18,7 @@ except ImportError:
 if _version_not_supported:
     raise RuntimeError(
         f'The grpc package installed is at version {GRPC_VERSION},'
-        + ' but the generated code in glossary_pb2_grpc.py depends on'
+        + ' but the generated code in app/glossary_pb2_grpc.py depends on'
         + f' grpcio>={GRPC_GENERATED_VERSION}.'
         + f' Please upgrade your grpc module to grpcio>={GRPC_GENERATED_VERSION}'
         + f' or downgrade your generated code using grpcio-tools<={GRPC_VERSION}.'
@@ -36,13 +36,13 @@ class GlossaryServiceStub(object):
         """
         self.GetGlossary = channel.unary_unary(
                 '/glossary.GlossaryService/GetGlossary',
-                request_serializer=glossary__pb2.GetGlossaryRequest.SerializeToString,
-                response_deserializer=glossary__pb2.Glossary.FromString,
+                request_serializer=app_dot_glossary__pb2.GetGlossaryRequest.SerializeToString,
+                response_deserializer=app_dot_glossary__pb2.Glossary.FromString,
                 _registered_method=True)
         self.ListGlossaries = channel.unary_unary(
                 '/glossary.GlossaryService/ListGlossaries',
-                request_serializer=glossary__pb2.Empty.SerializeToString,
-                response_deserializer=glossary__pb2.Glossaries.FromString,
+                request_serializer=app_dot_glossary__pb2.Empty.SerializeToString,
+                response_deserializer=app_dot_glossary__pb2.Glossaries.FromString,
                 _registered_method=True)
 
 
@@ -66,13 +66,13 @@ def add_GlossaryServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
             'GetGlossary': grpc.unary_unary_rpc_method_handler(
                     servicer.GetGlossary,
-                    request_deserializer=glossary__pb2.GetGlossaryRequest.FromString,
-                    response_serializer=glossary__pb2.Glossary.SerializeToString,
+                    request_deserializer=app_dot_glossary__pb2.GetGlossaryRequest.FromString,
+                    response_serializer=app_dot_glossary__pb2.Glossary.SerializeToString,
             ),
             'ListGlossaries': grpc.unary_unary_rpc_method_handler(
                     servicer.ListGlossaries,
-                    request_deserializer=glossary__pb2.Empty.FromString,
-                    response_serializer=glossary__pb2.Glossaries.SerializeToString,
+                    request_deserializer=app_dot_glossary__pb2.Empty.FromString,
+                    response_serializer=app_dot_glossary__pb2.Glossaries.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -100,8 +100,8 @@ class GlossaryService(object):
             request,
             target,
             '/glossary.GlossaryService/GetGlossary',
-            glossary__pb2.GetGlossaryRequest.SerializeToString,
-            glossary__pb2.Glossary.FromString,
+            app_dot_glossary__pb2.GetGlossaryRequest.SerializeToString,
+            app_dot_glossary__pb2.Glossary.FromString,
             options,
             channel_credentials,
             insecure,
@@ -127,8 +127,8 @@ class GlossaryService(object):
             request,
             target,
             '/glossary.GlossaryService/ListGlossaries',
-            glossary__pb2.Empty.SerializeToString,
-            glossary__pb2.Glossaries.FromString,
+            app_dot_glossary__pb2.Empty.SerializeToString,
+            app_dot_glossary__pb2.Glossaries.FromString,
             options,
             channel_credentials,
             insecure,
