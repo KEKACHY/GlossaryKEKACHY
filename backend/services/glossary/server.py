@@ -7,8 +7,8 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from app import glossary_pb2
-from app import glossary_pb2_grpc
+from services.glossary import glossary_pb2
+from services.glossary import glossary_pb2_grpc
 from app.initial_data import GLOSSARIES
 
 # --- SQLAlchemy setup ---
