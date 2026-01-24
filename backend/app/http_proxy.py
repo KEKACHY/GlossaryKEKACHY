@@ -13,7 +13,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-channel = grpc.insecure_channel("localhost:50051")
+channel = grpc.insecure_channel("grpc-backend:50051")
 client = glossary_pb2_grpc.GlossaryServiceStub(channel)
 
 @app.get("/glossaries")

@@ -59,9 +59,9 @@ def populate_db():
 def serve():
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
     glossary_pb2_grpc.add_GlossaryServiceServicer_to_server(GlossaryService(), server)
-    server.add_insecure_port("0.0.0.0:8000")
+    server.add_insecure_port("0.0.0.0:50051")
     server.start()
-    print("gRPC server started on port 8080")
+    print("gRPC server started on port 50051")
     server.wait_for_termination()
 
 if __name__ == "__main__":

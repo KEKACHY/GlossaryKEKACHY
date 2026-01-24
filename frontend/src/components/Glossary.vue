@@ -6,7 +6,7 @@
           v-for="card in cards"
           :key="card.id"
           :title="card.term"
-          :description="card.description"
+          :description="card.definition"
         />
       </div>
     </section>
