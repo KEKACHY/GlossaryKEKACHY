@@ -4,7 +4,7 @@
 
 1. Клонируйте репозиторий
 ```bash
-git clone https://github.com/KEKACHY/GlossaryKEKACHY.git
+git clone --single-branch -b REST.-FastAPI.-Swagger https://github.com/KEKACHY/GlossaryKEKACHY.git
 cd GLOSSARYKEKACHY
 ```
 2. Сборка и запуск через Docker
