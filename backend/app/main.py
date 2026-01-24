@@ -7,6 +7,7 @@ from app.initial_data import GLOSSARIES, RELATIONS
 from fastapi.responses import JSONResponse
 from fastapi.encoders import jsonable_encoder
 
+models.Base.metadata.drop_all(bind=engine)
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Глоссарий ВКР")

@@ -18,6 +18,8 @@ docker compose up
 ```bash
 http://localhost:8080/
 ```
+4. Для Swagger
+http://localhost:8000/docs
 ## Операции
 
 - GET `/glossaries/` — получить список всех терминов  
