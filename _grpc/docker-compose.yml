@@ -1,0 +1,36 @@
+version: '3.9'
+
+services:
+  grpc-backend:
+    build: ./backend
+    command: python -m services.glossary.server
+    ports:
+      - "50051:50051"
+  grpc-graph:
+    build: ./backend
+    command: python -m services.graph.server
+    ports:
+      - "50052:50052"
+
+  http-proxy:
+    build: ./backend
+    command: uvicorn app.http_proxy:app --host 0.0.0.0 --port 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - grpc-backend
+      - grpc-graph
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: glossary-frontend
+    environment:
+      PORT: '8080'
+      HOST: '0.0.0.0'
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./frontend:/frontend
+    depends_on:
+      - http-proxy

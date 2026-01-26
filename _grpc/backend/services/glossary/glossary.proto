@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package glossary;
+
+service GlossaryService {
+  rpc GetGlossary (GetGlossaryRequest) returns (Glossary);
+  rpc ListGlossaries (Empty) returns (Glossaries);
+}
+
+message GetGlossaryRequest {
+  int32 id = 1;
+}
+
+message Glossary {
+  int32 id = 1;
+  string term = 2;
+  string definition = 3;
+}
+
+message Glossaries {
+  repeated Glossary items = 1;
+}
+
+message Empty {}
